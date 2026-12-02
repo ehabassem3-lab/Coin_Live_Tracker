@@ -7,7 +7,7 @@ class DioClient {
   final Dio _dio;
 
   DioClient({
-    String baseUrl = 'https://app.metar.ws',
+    String baseUrl = '',
     Duration connectTimeout = const Duration(seconds: 10),
     Duration receiveTimeout = const Duration(seconds: 10),
     Duration sendTimeout = const Duration(seconds: 10),

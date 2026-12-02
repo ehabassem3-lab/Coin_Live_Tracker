@@ -1,0 +1,29 @@
+import 'package:coin_live_tracker/core/error/exception.dart';
+import 'package:coin_live_tracker/core/error/failure.dart';
+import 'package:coin_live_tracker/fetures/weather/data/datasources/weather_remote_datasource.dart';
+import 'package:coin_live_tracker/fetures/weather/domain/entities/current_weather.dart';
+import 'package:coin_live_tracker/fetures/weather/domain/repositories/weather_repository.dart';
+import 'package:dartz/dartz.dart';
+
+class WeatherRepositoryImpl implements WeatherRepository {
+  final WeatherRemoteDataSource remoteDataSource;
+
+  WeatherRepositoryImpl(this.remoteDataSource);
+
+  @override
+  Future<Either<Failure, CurrentWeatherEntity>> getInitialWeatherData() async {
+    try {
+      final weatherResponse = await remoteDataSource.getWeatherData();
+      return Right(CurrentWeatherEntity.fromModel(weatherResponse));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, statusCode: e.statusCode));
+    } catch (e) {
+      return Left(
+        ServerFailure(
+          e.toString(),
+          statusCode: e is ServerException ? e.statusCode : null,
+        ),
+      );
+    }
+  }
+}

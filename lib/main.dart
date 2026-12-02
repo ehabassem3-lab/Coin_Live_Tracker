@@ -1,4 +1,8 @@
-import 'package:material_ui/material_ui.dart' ;
+import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather_bloc.dart';
+import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather_event.dart';
+import 'package:coin_live_tracker/fetures/weather/presentation/bolc/weather_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/di/injection_container.dart' as di;
 import 'core/theme/app_theme.dart';
@@ -67,48 +71,20 @@ class _ReadinessContent extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
 
-    return Center(
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.all(24),
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxWidth),
-          child: Card(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.verified_outlined,
-                    size: 56,
-                    color: colorScheme.primary,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    'Clean Architecture Template Ready',
-                    style: theme.textTheme.headlineSmall,
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    'Core errors, DioClient, GetIt DI, Material 3 theme, and '
-                    'ResponsiveLayout are initialized and ready for feature '
-                    'modules.',
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                    textAlign: TextAlign.center,
-                  ),
-                  const SizedBox(height: 20),
-                  Chip(
-                    avatar: const Icon(Icons.devices_outlined, size: 18),
-                    label: Text(layoutLabel),
-                  ),
-                ],
-              ),
+    return BlocProvider(
+      create: (_) => di.sl<WeatherBloc>()..add(FetchWeatherEvent()),
+      child: BlocBuilder<WeatherBloc, WeatherState>(
+        builder: (context, state) {
+          return switch (state) {
+            WeatherInitial() || WeatherLoading() => const Center(
+              child: CircularProgressIndicator(),
             ),
-          ),
-        ),
+            WeatherError(:final message) => Center(child: Text(message)),
+            WeatherSuccess(:final data) => Text(
+              '${data.current.temperature}${data.units.temperature}',
+            ),
+          };
+        },
       ),
     );
   }
