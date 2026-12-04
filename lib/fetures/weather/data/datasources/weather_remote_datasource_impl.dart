@@ -50,4 +50,41 @@ class WeatherRemoteDatasourceImpl implements WeatherRemoteDataSource {
         return error.message ?? 'Failed to load initial weather data.';
     }
   }
+
+  @override
+  Future<List<CurrentWeatherResponse>> getMultipleWeathers() async {
+    try {
+      final latitudes = WeatherEndpoints.egyptCities
+          .map((city) => city['latitude'])
+          .join(',');
+
+      final longitudes = WeatherEndpoints.egyptCities
+          .map((city) => city['longitude'])
+          .join(',');
+
+      final response = await dioClient.get(
+        '/forecast',
+        queryParameters: {
+          'latitude': latitudes,
+          'longitude': longitudes,
+          'current': 'temperature_2m,relative_humidity_2m,apparent_temperature,is_day,precipitation,weather_code,wind_speed_10m',
+          'timezone': 'auto',
+        },
+      );
+      final rawData = response.data;
+      if (rawData == null) {
+        throw ServerException(message: 'Failed to load initial weather data.');
+      }
+      return CurrentWeatherResponse.fromJsonList(rawData);
+    } catch (e) {
+      if (e is DioException) {
+        final errorMessage = _mapDioErrorMessage(e);
+        throw ServerException(
+          message: errorMessage,
+          statusCode: e.response?.statusCode,
+        );
+      }
+    }
+    throw UnimplementedError();
+  }
 }

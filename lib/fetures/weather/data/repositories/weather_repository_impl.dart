@@ -26,4 +26,18 @@ class WeatherRepositoryImpl implements WeatherRepository {
       );
     }
   }
+
+  @override
+  Future<Either<Failure, List<CurrentWeatherEntity>>>
+  getMultipleWeatheData() async {
+    try {
+      final weatherResponse = await remoteDataSource.getMultipleWeathers();
+
+      return Right(CurrentWeatherEntity.fromModeList(weatherResponse));
+    } on ServerException catch (e) {
+      return Left(ServerFailure(e.message, statusCode: e.statusCode));
+    } catch (e) {
+      return Left(ServerFailure(e.toString()));
+    }
+  }
 }

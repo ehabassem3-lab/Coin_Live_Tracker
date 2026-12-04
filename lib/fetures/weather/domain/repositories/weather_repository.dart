@@ -4,4 +4,5 @@ import 'package:dartz/dartz.dart';
 
 abstract class WeatherRepository {
   Future<Either<Failure, CurrentWeatherEntity>> getInitialWeatherData();
+  Future<Either<Failure,List<CurrentWeatherEntity>>> getMultipleWeatheData();
 }

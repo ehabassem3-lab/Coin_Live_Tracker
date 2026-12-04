@@ -18,9 +18,7 @@ class CurrentWeatherResponse {
       latitude: (json['latitude'] as num).toDouble(),
       longitude: (json['longitude'] as num).toDouble(),
       timezone: json['timezone'] as String,
-      current: CurrentWeather.fromJson(
-        json['current'] as Map<String, dynamic>,
-      ),
+      current: CurrentWeather.fromJson(json['current'] as Map<String, dynamic>),
       currentUnits: CurrentUnits.fromJson(
         json['current_units'] as Map<String, dynamic>,
       ),
@@ -28,12 +26,20 @@ class CurrentWeatherResponse {
   }
 
   Map<String, dynamic> toJson() => {
-        'latitude': latitude,
-        'longitude': longitude,
-        'timezone': timezone,
-        'current': current.toJson(),
-        'current_units': currentUnits.toJson(),
-      };
+    'latitude': latitude,
+    'longitude': longitude,
+    'timezone': timezone,
+    'current': current.toJson(),
+    'current_units': currentUnits.toJson(),
+  };
+  static List<CurrentWeatherResponse> fromJsonList(List<dynamic> jsonList) {
+    return jsonList
+        .map(
+          (json) =>
+              CurrentWeatherResponse.fromJson(json as Map<String, dynamic>),
+        )
+        .toList();
+  }
 }
 
 class CurrentWeather {
@@ -74,15 +80,15 @@ class CurrentWeather {
   }
 
   Map<String, dynamic> toJson() => {
-        'time': time,
-        'temperature_2m': temperature2m,
-        'relative_humidity_2m': relativeHumidity2m,
-        'apparent_temperature': apparentTemperature,
-        'is_day': isDay ? 1 : 0,
-        'precipitation': precipitation,
-        'weather_code': weatherCode,
-        'wind_speed_10m': windSpeed10m,
-      };
+    'time': time,
+    'temperature_2m': temperature2m,
+    'relative_humidity_2m': relativeHumidity2m,
+    'apparent_temperature': apparentTemperature,
+    'is_day': isDay ? 1 : 0,
+    'precipitation': precipitation,
+    'weather_code': weatherCode,
+    'wind_speed_10m': windSpeed10m,
+  };
 }
 
 class CurrentUnits {
@@ -108,9 +114,9 @@ class CurrentUnits {
   }
 
   Map<String, dynamic> toJson() => {
-        'temperature_2m': temperature2m,
-        'relative_humidity_2m': relativeHumidity2m,
-        'apparent_temperature': apparentTemperature,
-        'wind_speed_10m': windSpeed10m,
-      };
-} 
+    'temperature_2m': temperature2m,
+    'relative_humidity_2m': relativeHumidity2m,
+    'apparent_temperature': apparentTemperature,
+    'wind_speed_10m': windSpeed10m,
+  };
+}

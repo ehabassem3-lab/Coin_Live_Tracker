@@ -14,7 +14,7 @@ class AppRouter {
       case AppRoutes.home:
         return MaterialPageRoute(
           builder: (_) => BlocProvider(
-            create: (_) => di.sl<WeatherBloc>()..add(FetchWeatherEvent()),
+            create: (_) => di.sl<WeatherBloc>()..add(FetchWeatherEvent()) ,
             child: const HomePage(),
           ),
         );

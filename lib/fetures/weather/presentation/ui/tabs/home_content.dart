@@ -33,9 +33,7 @@ class HomeContent extends StatelessWidget {
 
     return BlocBuilder<WeatherBloc, WeatherState>(
       builder: (context, state) {
-        final selectedIndex = state is NavigationState
-            ? state.selectedIndex
-            : 0;
+        final selectedIndex = state.selectedIndex;
 
         return Scaffold(
           body: IndexedStack(index: selectedIndex, children: tabs),

@@ -9,7 +9,7 @@ import 'package:get_it/get_it.dart';
 
 final GetIt sl = GetIt.instance;
 
-Future<void> init({String baseUrl = 'https://api.open-meteo.com/v1'}) async {
+Future<void> init({String baseUrl = ''}) async {
   if (!sl.isRegistered<GetInitialWeatherUsecase>()) {
     sl.registerLazySingleton<GetInitialWeatherUsecase>(
       () => GetInitialWeatherUsecase(sl()),
@@ -29,6 +29,6 @@ Future<void> init({String baseUrl = 'https://api.open-meteo.com/v1'}) async {
     sl.registerFactory<WeatherBloc>(() => WeatherBloc(sl()));
   }
   if (!sl.isRegistered<DioClient>()) {
-    sl.registerLazySingleton<DioClient>(() => DioClient(baseUrl: baseUrl));
+    sl.registerLazySingleton<DioClient>(() => DioClient(baseUrl: 'https://api.open-meteo.com/v1'));
   }
 }
